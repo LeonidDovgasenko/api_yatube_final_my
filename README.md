@@ -1,6 +1,6 @@
 # API Yatube
 
-`API Yatube` — это REST API для социальной платформы с публикациями, комментариями, сообществами и подписками.
+`API Yatube` — REST API для социальной платформы с публикациями, комментариями, сообществами и подписками.
 
 ## Описание
 
@@ -33,10 +33,10 @@ cd api-final-yatube-ad
 2. Создайте и активируйте виртуальное окружение:
 
 ```bash
-python -m venv venv
-source venv/Scripts/activate  # Windows (Git Bash)
+python -m venv .venv
+source .venv/Scripts/activate  # Windows (Git Bash)
 # или
-venv\Scripts\activate         # Windows (PowerShell/cmd)
+.venv\Scripts\activate         # Windows (PowerShell/cmd)
 ```
 
 3. Установите зависимости:
@@ -58,12 +58,12 @@ python manage.py migrate
 python manage.py runserver
 ```
 
-API будет доступно по адресу: `http://127.0.0.1:8000/api/v1/`  
-Документация Redoc: `http://127.0.0.1:8000/redoc/`
+API: `http://127.0.0.1:8000/api/v1/`  
+Redoc: `http://127.0.0.1:8000/redoc/`
 
-## Примеры запросов к API
+## Примеры запросов
 
-### Получение JWT-токена
+Получение JWT-токена:
 
 `POST /api/v1/jwt/create/`
 
@@ -74,11 +74,7 @@ API будет доступно по адресу: `http://127.0.0.1:8000/api/v1
 }
 ```
 
-### Получение списка публикаций
-
-`GET /api/v1/posts/`
-
-### Создание публикации (требуется JWT)
+Создание публикации:
 
 `POST /api/v1/posts/`
 
@@ -89,7 +85,7 @@ API будет доступно по адресу: `http://127.0.0.1:8000/api/v1
 }
 ```
 
-### Подписка на пользователя (требуется JWT)
+Подписка на пользователя:
 
 `POST /api/v1/follow/`
 
@@ -98,7 +94,3 @@ API будет доступно по адресу: `http://127.0.0.1:8000/api/v1
   "following": "another_user"
 }
 ```
-
-### Получение своих подписок (требуется JWT)
-
-`GET /api/v1/follow/?search=another`

@@ -2,7 +2,6 @@ from django.contrib.auth import get_user_model
 from rest_framework import serializers
 from rest_framework.relations import SlugRelatedField
 
-
 from posts.models import Comment, Follow, Group, Post
 
 User = get_user_model()
@@ -24,7 +23,7 @@ class CommentSerializer(serializers.ModelSerializer):
     class Meta:
         fields = '__all__'
         model = Comment
-        read_only_fields = ('post',)
+        read_only_fields = ('author', 'post')
 
 
 class GroupSerializer(serializers.ModelSerializer):
@@ -46,13 +45,8 @@ class FollowSerializer(serializers.ModelSerializer):
 
     def validate_following(self, value):
         request_user = self.context['request'].user
-        if request_user == value:
+        if value == request_user:
             raise serializers.ValidationError('Нельзя подписаться на самого себя!')
-        return value
-
-    def validate(self, attrs):
-        request_user = self.context['request'].user
-        following = attrs['following']
-        if Follow.objects.filter(user=request_user, following=following).exists():
+        if Follow.objects.filter(user=request_user, following=value).exists():
             raise serializers.ValidationError('Подписка уже существует.')
-        return attrs
+        return value
