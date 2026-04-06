@@ -5,6 +5,8 @@ class OptionalLimitOffsetPagination(LimitOffsetPagination):
     default_limit = None
 
     def paginate_queryset(self, queryset, request, view=None):
-        if 'limit' not in request.query_params and 'offset' not in request.query_params:
+        has_limit = 'limit' in request.query_params
+        has_offset = 'offset' in request.query_params
+        if not has_limit and not has_offset:
             return None
         return super().paginate_queryset(queryset, request, view)
